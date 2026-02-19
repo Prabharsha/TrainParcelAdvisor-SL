@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <property resource="application.properties" />
+    <property name="DIRECTORY" value="${logging.file.path}" />
+    <property name="APP_VERSION" value="${app.version}" />
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d | ${APP_VERSION} | %-5level | %logger{36} | %X{req-id} | %X{uid} | %msg%n</pattern>
+        </encoder>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="org.slrparcelwebbe.utils.MaskingPatternLayout">
+                <maskPattern>\"password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"old_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"new_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"refresh_token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"public_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"biometric_challenge\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"session_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"account_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"sourceAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"destinationAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Edited_Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"to\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Clear_card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <pattern>%d | ${APP_VERSION} | %-5level | %logger{36} | %X{req-id} | %X{uid} | %msg%n</pattern>
+            </layout>
+        </encoder>
+    </appender>
+
+    <appender name="APP_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DIRECTORY}/today.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- rollover daily -->
+            <fileNamePattern>${DIRECTORY}/log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="org.slrparcelwebbe.utils.MaskingPatternLayout">
+                <maskPattern>\"password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"old_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"new_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"refresh_token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"public_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"biometric_challenge\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"session_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"account_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"sourceAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"destinationAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Edited_Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"to\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Clear_card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <pattern>%d | ${APP_VERSION} | %-5level | %logger{36} | %X{req-id} | %X{uid} | %msg%n</pattern>
+            </layout>
+        </encoder>
+    </appender>
+
+    <appender name="API_LOG" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${DIRECTORY}/api/today.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- rollover daily -->
+            <fileNamePattern>${DIRECTORY}/api/api-log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="org.slrparcelwebbe.utils.MaskingPatternLayout">
+                <maskPattern>\"password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"old_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"new_password\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"refresh_token\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"public_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"biometric_challenge\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"session_key\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"account_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"sourceAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"destinationAccount\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Edited_Ext_Account_No\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"to\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <maskPattern>\"Clear_card_number\"\s*:\s*\"(.*?)\"</maskPattern>
+                <pattern>%d | %-5level | %X{req-id} | %X{uid} | %msg%n</pattern>
+            </layout>
+        </encoder>
+    </appender>
+
+    <logger name="API_LOG" level="info" additivity="false">
+        <appender-ref ref="API_LOG" />
+        <appender-ref ref="STDOUT" />
+    </logger>
+
+    <root level="info">
+        <appender-ref ref="APP_LOG" />
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
