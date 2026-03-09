@@ -1,0 +1,115 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+    id 'jacoco'
+}
+
+group = 'org.slr'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.session:spring-session-core'
+    implementation 'org.apache.poi:poi:5.2.3'
+    implementation 'org.json:json:20231013'
+    implementation 'javax.xml.bind:jaxb-api:2.3.1'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:2.3.1'
+    implementation 'org.apache.poi:poi-ooxml:5.2.3'
+    implementation 'com.auth0:java-jwt:4.4.0'
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    implementation 'com.google.zxing:core:3.5.2'
+    implementation 'com.google.zxing:javase:3.5.2'
+    implementation 'jakarta.mail:jakarta.mail-api:2.1.2'
+    implementation 'com.sun.mail:jakarta.mail:2.0.1'
+    implementation 'org.springframework:spring-context-support:6.1.5'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    annotationProcessor 'org.projectlombok:lombok'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testImplementation 'com.h2database:h2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // Activate test profile so application-test.properties is used
+    systemProperty 'spring.profiles.active', 'test'
+    // Generate JaCoCo execution data after tests
+    finalizedBy jacocoTestReport
+    // Always run tests (don't skip even if code unchanged)
+    outputs.upToDateWhen { false }
+}
+
+// ──────────────────────── JaCoCo Test Report ────────────────────────
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+        html.outputLocation = layout.buildDirectory.dir('reports/jacoco/html')
+        xml.outputLocation  = layout.buildDirectory.file('reports/jacoco/jacoco.xml')
+    }
+    // Exclude generated classes and config classes from coverage
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, excludes: [
+                '**/TrainParcelAdvisorSlApplication.class',
+                '**/config/**',
+                '**/filter/**',
+                '**/enums/**',
+                '**/exceptions/**',
+                '**/models/**',
+                '**/entities/**',
+                '**/dto/**'
+            ])
+        }))
+    }
+}
+
+// Enforce minimum coverage thresholds
+jacocoTestCoverageVerification {
+    dependsOn jacocoTestReport
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.50  // 50% overall instruction coverage
+            }
+        }
+    }
+}
+
+// ────── Enforce: tests must pass before assembling / building ────────
+// 'check' task already depends on 'test' by convention;
+// wire both jar-producing tasks so tests must pass first.
+tasks.named('jar')     { dependsOn 'test' }
+tasks.named('bootJar') { dependsOn 'test' }

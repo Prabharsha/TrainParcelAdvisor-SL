@@ -1,0 +1,701 @@
+{
+  "info": {
+    "name": "Train Parcel Advisor SL API",
+    "description": "Complete API collection for testing Train Parcel Advisor SL backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/user/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "user", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public APIs",
+      "item": [
+        {
+          "name": "Get All Trains",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/user/trains",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "user", "trains"]
+            }
+          }
+        },
+        {
+          "name": "Get All Destinations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/user/destinations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "user", "destinations"]
+            }
+          }
+        },
+        {
+          "name": "Get Parcel Types",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/user/parcel-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "user", "parcel-types"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin APIs",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"stationmaster1\",\n  \"password\": \"StationMaster@123\",\n  \"email\": \"sm1@trainparcel.lk\",\n  \"fullName\": \"Kamal Perera\",\n  \"nic\": \"199912345678\",\n  \"mobileNumber\": \"0771234568\",\n  \"role\": \"STATION_MASTER\",\n  \"station\": \"CMB\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/dashboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "dashboard"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Change User Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/users/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "users", "status"]
+            }
+          }
+        },
+        {
+          "name": "Add Station",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CMB\",\n  \"name\": \"Colombo Fort\",\n  \"distanceMultiplier\": 1.0,\n  \"description\": \"Main station in Colombo\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/stations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "stations"]
+            }
+          }
+        },
+        {
+          "name": "Get All Stations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/stations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "stations"]
+            }
+          }
+        },
+        {
+          "name": "Update Station",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CMB\",\n  \"name\": \"Colombo Fort Central\",\n  \"distanceMultiplier\": 1.0,\n  \"description\": \"Main station in Colombo - Updated\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/stations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "stations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Change Station Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/stations/1/status?active=false",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "stations", "1", "status"],
+              "query": [
+                {
+                  "key": "active",
+                  "value": "false"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Station",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/stations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "stations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Add Train",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainNumber\": \"T001\",\n  \"name\": \"Udarata Menike\",\n  \"departureTime\": \"06:00:00\",\n  \"arrivalTime\": \"10:30:00\",\n  \"departureStation\": \"CMB\",\n  \"destinationStation\": \"KDY\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/trains",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "trains"]
+            }
+          }
+        },
+        {
+          "name": "Get All Trains",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/trains",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "trains"]
+            }
+          }
+        },
+        {
+          "name": "Update Train",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainNumber\": \"T001\",\n  \"name\": \"Udarata Menike Express\",\n  \"departureTime\": \"06:00:00\",\n  \"arrivalTime\": \"10:30:00\",\n  \"departureStation\": \"CMB\",\n  \"destinationStation\": \"KDY\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/admin/trains/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "trains", "1"]
+            }
+          }
+        },
+        {
+          "name": "Change Train Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/trains/1/status?active=false",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "trains", "1", "status"],
+              "query": [
+                {
+                  "key": "active",
+                  "value": "false"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Train",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/admin/trains/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "admin", "trains", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parcel Management",
+      "item": [
+        {
+          "name": "Calculate Parcel Charges",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"destination\": \"KDY\",\n  \"parcelType\": \"ELECTRONICS\",\n  \"numberOfParcels\": 2,\n  \"weightInKg\": 5.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/parcel/calculate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "parcel", "calculate"]
+            }
+          }
+        },
+        {
+          "name": "Book Parcel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senderName\": \"Nimal Fernando\",\n  \"senderAddress\": \"123, Galle Road, Colombo 03\",\n  \"senderNic\": \"199012345678\",\n  \"senderMobile\": \"0771234569\",\n  \"senderEmail\": \"nimal@example.com\",\n  \"startingDestination\": \"CMB\",\n  \"destination\": \"KDY\",\n  \"receiverName\": \"Sunil Jayawardena\",\n  \"receiverAddress\": \"456, Peradeniya Road, Kandy\",\n  \"receiverEmail\": \"sunil@example.com\",\n  \"parcelType\": \"ELECTRONICS\",\n  \"numberOfParcels\": 2,\n  \"date\": \"2026-02-25\",\n  \"weightInKg\": 5.5,\n  \"trainNumber\": \"T001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/parcel/book",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "parcel", "book"]
+            }
+          }
+        },
+        {
+          "name": "Track Parcel",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/parcel/track/TRK20260222001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "parcel", "track", "TRK20260222001"]
+            }
+          }
+        },
+        {
+          "name": "Get My Parcels",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/customer/parcel/my-parcels/199012345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "customer", "parcel", "my-parcels", "199012345678"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ticket Booking",
+      "item": [
+        {
+          "name": "Calculate Ticket Fare",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originStation\": \"CMB\",\n  \"destinationStation\": \"KDY\",\n  \"numberOfPassengers\": 2,\n  \"seatClass\": \"SECOND\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/ticket/calculate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "ticket", "calculate"]
+            }
+          }
+        },
+        {
+          "name": "Book Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"passengerName\": \"Amara Wijesinghe\",\n  \"passengerNic\": \"198512345678\",\n  \"passengerMobile\": \"0771234570\",\n  \"passengerEmail\": \"amara@example.com\",\n  \"originStation\": \"CMB\",\n  \"destinationStation\": \"KDY\",\n  \"trainNumber\": \"T001\",\n  \"travelDate\": \"2026-02-28\",\n  \"numberOfPassengers\": 2,\n  \"seatClass\": \"SECOND\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/ticket/book",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "ticket", "book"]
+            }
+          }
+        },
+        {
+          "name": "Track Ticket",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/ticket/track/BK20260222001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "ticket", "track", "BK20260222001"]
+            }
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/ticket/my-bookings/198512345678",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "ticket", "my-bookings", "198512345678"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Station Master",
+      "item": [
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/dashboard/CMB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "dashboard", "CMB"]
+            }
+          }
+        },
+        {
+          "name": "Get Latest Parcels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/parcels/latest/CMB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "parcels", "latest", "CMB"]
+            }
+          }
+        },
+        {
+          "name": "Update Parcel Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACCEPTED\",\n  \"totalCharge\": 6275.0,\n  \"remarks\": \"Parcel accepted and ready for dispatch\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/parcels/TRK20260222001",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "parcels", "TRK20260222001"]
+            }
+          }
+        },
+        {
+          "name": "Get Incoming Parcels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/parcels/incoming/CMB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "parcels", "incoming", "CMB"]
+            }
+          }
+        },
+        {
+          "name": "Get Outgoing Parcels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/parcels/outgoing/CMB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "parcels", "outgoing", "CMB"]
+            }
+          }
+        },
+        {
+          "name": "Get All Parcels by Station",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8082/api/station-master/parcels/all/CMB",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8082",
+              "path": ["api", "station-master", "parcels", "all", "CMB"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
+
